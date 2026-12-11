@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function() {
         const message = document.getElementById("message").value.trim();
 
         // GANTI dengan nomor WhatsApp kamu
-        const nomorWA = "083157182514";
+        const nomorWA = "6283157182514";
 
         const teksPesan =
             "Halo, saya ingin menghubungi Anda.\n\n" +
