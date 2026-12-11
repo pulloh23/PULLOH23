@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function() {
 
-    // Menampilkan tahun otomatis
+    // Tahun otomatis
     document.getElementById("year").textContent =
         new Date().getFullYear();
 
@@ -9,28 +9,35 @@ document.addEventListener("DOMContentLoaded", function() {
     const contactForm = document.getElementById("contactForm");
 
     contactForm.addEventListener("submit", function(event) {
+
         event.preventDefault();
 
-        const name = document.getElementById("name").value.trim();
+        const nama = document.getElementById("name").value.trim();
         const email = document.getElementById("email").value.trim();
-        const message = document.getElementById("message").value.trim();
+        const pesan = document.getElementById("message").value.trim();
 
-        // GANTI dengan nomor WhatsApp kamu
-        const nomorWA = "6283157182514";
+        // Mengambil nomor WhatsApp yang tersimpan
+        const nomorWA = localStorage.getItem("nomorWA");
 
+        if (!nomorWA) {
+            alert("Silakan atur nomor WhatsApp terlebih dahulu!");
+            window.location.href = "atur-wa.html";
+            return;
+        }
+
+        // Membuat pesan WhatsApp
         const teksPesan =
             "Halo, saya ingin menghubungi Anda.\n\n" +
-            "Nama: " + name + "\n" +
+            "Nama: " + nama + "\n" +
             "Email: " + email + "\n" +
-            "Pesan: " + message;
+            "Pesan: " + pesan;
 
-        const url = "https://wa.me/" + nomorWA +
+        const url =
+            "https://wa.me/" + nomorWA +
             "?text=" + encodeURIComponent(teksPesan);
 
-        document.getElementById("formInfo").textContent =
-            "Membuka WhatsApp...";
-
         window.location.href = url;
+
     });
 
 });
