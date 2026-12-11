@@ -1,40 +1,36 @@
 
-// Menampilkan tahun secara otomatis
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+document.addEventListener("DOMContentLoaded", function() {
 
-// Form kontak WhatsApp
-const contactForm = document.getElementById("contactForm");
+    // Menampilkan tahun otomatis
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
 
-contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+    // Form kontak
+    const contactForm = document.getElementById("contactForm");
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
+    contactForm.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-    // Nomor WhatsApp tujuan (GANTI dengan nomor kamu)
-    const nomorWA = "083157182514";
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
 
-    // Membuat isi pesan WhatsApp
-    const body = encodeURIComponent(
-        "Halo, saya ingin menghubungi Anda.\n\n" +
-        "Nama: " + name + "\n" +
-        "Email: " + email + "\n" +
-        "Pesan: " + message
-    );
+        // GANTI dengan nomor WhatsApp kamu
+        const nomorWA = "083157182514";
 
-    document.getElementById("formInfo").textContent =
-        "Membuka WhatsApp...";
+        const teksPesan =
+            "Halo, saya ingin menghubungi Anda.\n\n" +
+            "Nama: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Pesan: " + message;
 
-    // Membuka WhatsApp dengan pesan otomatis
-    const url = "https://wa.me/" + nomorWA + "?text=" + body;
+        const url = "https://wa.me/" + nomorWA +
+            "?text=" + encodeURIComponent(teksPesan);
 
-    window.open(url, "_blank");
+        document.getElementById("formInfo").textContent =
+            "Membuka WhatsApp...";
 
-    document.getElementById("formInfo").textContent =
-        "WhatsApp terbuka! Silakan tekan tombol Kirim.";
+        window.location.href = url;
+    });
 
-    // Mengosongkan form
-    contactForm.reset();
 });
