@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("year").textContent =
         new Date().getFullYear();
 
-    // Menghubungkan form kontak
     const contactForm = document.getElementById("contactForm");
 
     contactForm.addEventListener("submit", function(event) {
@@ -17,31 +16,56 @@ document.addEventListener("DOMContentLoaded", function() {
         const email = document.getElementById("email").value.trim();
         const phone = document.getElementById("phone").value.trim();
         const pesan = document.getElementById("message").value.trim();
+        const metode = document.getElementById("metode").value;
 
-        // Mengambil nomor WhatsApp tujuan
-        const nomorWA = localStorage.getItem("nomorWA");
-
-        // Memeriksa nomor WhatsApp
-        if (!nomorWA) {
-            alert("Nomor WhatsApp belum diatur!");
-
-            window.location.href = "atur-wa.html";
-            return;
-        }
-
-        // Membuat isi pesan
-        const teksPesan =
+        // Isi pesan
+        const isiPesan =
             "Halo, saya ingin menghubungi Anda.\n\n" +
             "Nama: " + nama + "\n" +
             "Email: " + email + "\n" +
             "Nomor Telepon: " + phone + "\n" +
             "Pesan: " + pesan;
 
-        // Membuka WhatsApp
-        const url = "https://wa.me/" + nomorWA +
-            "?text=" + encodeURIComponent(teksPesan);
+        // Jika memilih WhatsApp
+        if (metode === "whatsapp") {
 
-        window.location.href = url;
+            const nomorWA = localStorage.getItem("nomorWA");
+
+            if (!nomorWA) {
+                alert("Nomor WhatsApp belum diatur!");
+                window.location.href = "atur-wa.html";
+                return;
+            }
+
+            const urlWA =
+                "https://wa.me/" + nomorWA +
+                "?text=" + encodeURIComponent(isiPesan);
+
+            window.location.href = urlWA;
+        }
+
+        // Jika memilih Email
+        else if (metode === "email") {
+
+            const emailTujuan = "saepuloh@gmail.com";
+
+            const subject = encodeURIComponent(
+                "Pesan dari Personal Portfolio"
+            );
+
+            const body = encodeURIComponent(isiPesan);
+
+            const urlEmail =
+                "mailto:" + emailTujuan +
+                "?subject=" + subject +
+                "&body=" + body;
+
+            window.location.href = urlEmail;
+        }
+
+        else {
+            alert("Silakan pilih metode pengiriman!");
+        }
 
     });
 
