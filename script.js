@@ -5,9 +5,9 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("year").textContent =
         new Date().getFullYear();
 
-    // KONTAK PEMILIK PORTFOLIO
-    const nomorWA = "6283157182514";
-    const emailTujuan = "eboll3470@gmail.com";
+    // NOMOR DAN EMAIL PEMILIK PORTFOLIO
+const nomorWA = "6283157182514";
+const emailTujuan = "eboll3470@gmail.com";
 
     // Form kontak
     const contactForm = document.getElementById("contactForm");
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function() {
             "Nomor Telepon: " + phone + "\n" +
             "Pesan: " + pesan;
 
-        // PILIHAN WHATSAPP
+        // Kirim ke WhatsApp
         if (metode === "whatsapp") {
 
             const urlWA =
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         }
 
-        // PILIHAN EMAIL
+        // Kirim ke Email
         else if (metode === "email") {
 
             const subject = encodeURIComponent(
@@ -49,12 +49,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
             const body = encodeURIComponent(isiPesan);
 
-            const urlEmail =
+            window.location.href =
                 "mailto:" + emailTujuan +
                 "?subject=" + subject +
                 "&body=" + body;
-
-            window.location.href = urlEmail;
 
         }
 
