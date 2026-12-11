@@ -269,7 +269,6 @@
 
 <!-- CONTACT -->
 <section id="contact" class="section contact-section">
-
     <div class="container">
 
         <h2 class="section-title">Hubungi Saya</h2>
@@ -279,11 +278,11 @@
         </p>
 
         <div class="row justify-content-center">
-
             <div class="col-lg-7">
 
                 <form id="contactForm">
 
+                    <!-- Nama -->
                     <input
                         type="text"
                         id="name"
@@ -291,6 +290,7 @@
                         placeholder="Nama lengkap"
                         required>
 
+                    <!-- Email -->
                     <input
                         type="email"
                         id="email"
@@ -298,6 +298,15 @@
                         placeholder="Email"
                         required>
 
+                    <!-- Nomor Telepon BARU -->
+                    <input
+                        type="tel"
+                        id="phone"
+                        class="form-control mb-3"
+                        placeholder="Nomor telepon"
+                        required>
+
+                    <!-- Pesan -->
                     <textarea
                         id="message"
                         class="form-control mb-3"
@@ -305,7 +314,9 @@
                         placeholder="Tulis pesan..."
                         required></textarea>
 
-                    <button type="submit"
+                    <!-- Tombol Kirim -->
+                    <button
+                        type="submit"
                         class="btn btn-primary w-100">
 
                         Kirim Pesan ke WhatsApp
@@ -320,6 +331,7 @@
         </div>
     </div>
 </section>
+
 
 
 <!-- FOOTER -->
