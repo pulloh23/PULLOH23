@@ -3,27 +3,38 @@
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-// Form kontak
+// Form kontak WhatsApp
 const contactForm = document.getElementById("contactForm");
 
 contactForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
 
-    const subject = encodeURIComponent("Pesan dari Portfolio");
+    // Nomor WhatsApp tujuan (GANTI dengan nomor kamu)
+    const nomorWA = "083157182514";
+
+    // Membuat isi pesan WhatsApp
     const body = encodeURIComponent(
-        "Nama: " + name +
-        "\nEmail: " + email +
-        "\nPesan: " + message
+        "Halo, saya ingin menghubungi Anda.\n\n" +
+        "Nama: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Pesan: " + message
     );
 
     document.getElementById("formInfo").textContent =
-        "Membuka aplikasi email...";
+        "Membuka WhatsApp...";
 
-    window.location.href =
-        "pulloh:saepuloh@gmail.com?subject=" +
-        subject + "&body=" + body;
+    // Membuka WhatsApp dengan pesan otomatis
+    const url = "https://wa.me/" + nomorWA + "?text=" + body;
+
+    window.open(url, "_blank");
+
+    document.getElementById("formInfo").textContent =
+        "WhatsApp terbuka! Silakan tekan tombol Kirim.";
+
+    // Mengosongkan form
+    contactForm.reset();
 });
